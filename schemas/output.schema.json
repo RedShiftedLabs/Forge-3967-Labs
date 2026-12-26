@@ -15,7 +15,23 @@
       }
     }
   },
+  "if": { "properties": { "years": { "const": 1 } } },
+  "then": {
+    "properties": {
+      "currencies": {
+        "properties": {
+          "EUR": { "$ref": "#/$defs/oneYearTotalLimit" },
+          "CHF": { "$ref": "#/$defs/oneYearTotalLimit" }
+        }
+      }
+    }
+  },
   "$defs": {
+    "oneYearTotalLimit": {
+      "properties": {
+        "known_total_minor": { "maximum": 12000000000000 }
+      }
+    },
     "sumMinor": { "type": "integer", "minimum": 0, "maximum": 1000000000000 },
     "unknownCount": { "type": "integer", "minimum": 0, "maximum": 1000 },
     "bucket": {
