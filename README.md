@@ -39,6 +39,8 @@ python3 -m unittest discover -s tests -v
 python3 budget_lab.py examples/synthetic.json --years 3
 ```
 
+Shared synthetic vectors for Python, Rust, and WASM live in `tests/fixtures/budget_vectors.json` and are replayed by `tests/test_budget_vectors.py` (schema coordination is tracked in [issue #6](https://github.com/suvorovpravda/Forge-3967-Labs/issues/6)).
+
 The code above is a public educational prototype, not a promise of professional readiness. Contributions should preserve the contract, provide tests, document limits and avoid assuming network access.
 
 ## Comment participer / How to help
