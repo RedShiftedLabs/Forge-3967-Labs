@@ -1,0 +1,6 @@
+[
+  {"currency":"EUR","kind":"one_time","minor":12000},
+  {"currency":"EUR","kind":"monthly","minor":500},
+  {"currency":"CHF","kind":"one_time","minor":23000},
+  {"currency":"CHF","kind":"monthly","minor":null}
+]

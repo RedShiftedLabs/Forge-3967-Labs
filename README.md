@@ -1,0 +1,43 @@
+# FORGE 3967 LABS
+
+**Construire. Moderniser. Pérenniser.**
+**Build. Modernize. Sustain.**
+
+Un espace de collaboration ouvert consacré aux outils numériques locaux, sobres et vérifiables. Nous explorons des composants indépendants pour simplifier la vie des particuliers et des petites structures : interfaces accessibles, assistants locaux et logiciel de confiance.
+
+An open collaboration space for small, verifiable, local-first software components. The focus is accessibility, predictable computation, and practical tooling for everyday work.
+
+> **Sandbox only.** The initial example uses invented data. It is not a deployed product, a customer quote, or a financial service. This project has its own independent source history.
+
+## Why contribute? / Pourquoi contribuer ?
+
+| Area / Domaine | Help wanted / Nous recherchons |
+|---|---|
+| Rust & WebAssembly | An independent Rust implementation of the small example below, checked against shared synthetic vectors. |
+| Elyx & UI | Accessible design-system components, a mobile-friendly budget preview and keyboard navigation. |
+| Quality & security | Edge cases, strict input validation, reproducible regression tests, dependency review. |
+| Docs & localization | Clear examples and documentation in French and English. |
+
+**Start here:** [open issues](https://github.com/suvorovpravda/Forge-3967-Labs/issues) · [contribution guide](CONTRIBUTING.md) · [roadmap](ROADMAP.md) · [Ardoise & Associés](https://ardoise-associes.ch)
+
+No proprietary systems, user documents, production access, credentials or real customer data are required to contribute.
+
+## First lab: deterministic budget buckets
+
+A small Python 3 standard-library-only model groups invented one-time and monthly costs by currency, lets unknown costs remain unknown, and calculates estimates for 1 or 3 years. Amounts are integer minor units; EUR and CHF are never added to one another. The design is deliberately independent of actual supplier or service pricing.
+
+```sh
+python3 -m unittest discover -s tests -v
+python3 budget_lab.py examples/synthetic.json --years 3
+```
+
+The code above is a public educational prototype, not a promise of professional readiness. Contributions should preserve the contract, provide tests, document limits and avoid assuming network access.
+
+## Comment participer / How to help
+
+1. Choose an issue marked `good first issue` or `help wanted`, or propose an independent improvement.
+2. Fork this repository. Create a focused branch.
+3. Run the tests locally and open a pull request with expected and observed results.
+4. Review together before merging. Never attach private data, credentials, or unaudited third-party assets.
+
+All original code in this repository is licensed under [MIT](LICENSE). Contributions are welcome in French and English.
