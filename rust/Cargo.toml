@@ -1,0 +1,12 @@
+[package]
+name = "budget-lab"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.101.0"
+license = "MIT"
+description = "Offline native Rust implementation of the synthetic budget lab"
+publish = false
+
+[dependencies]
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = { version = "1.0.157", features = ["raw_value"] }
