@@ -315,6 +315,17 @@
     "expected": null
   },
   {
+    "id": "reject_integral_float_minor",
+    "input": {
+      "rows": [
+        {"currency": "EUR", "kind": "one_time", "minor": 1.0}
+      ],
+      "years": 1
+    },
+    "outcome": "reject",
+    "expected": null
+  },
+  {
     "id": "reject_bool_minor",
     "input": {
       "rows": [

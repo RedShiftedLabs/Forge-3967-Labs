@@ -1,6 +1,7 @@
 # Public roadmap / Feuille de route
 
 - [x] Independent synthetic budget example, local Python unit tests, MIT license, contributor guide.
+- [x] Shared synthetic JSON test vectors (`tests/fixtures/budget_vectors.json`) and Python runner; schema coordination in [issue #6](https://github.com/suvorovpravda/Forge-3967-Labs/issues/6).
 - [ ] Rust implementation using the same synthetic test vectors and bounded integer arithmetic.
 - [ ] WASM binding parity with the public reference; no network and deterministic outputs.
 - [ ] Optional standalone accessible mobile interface: Elyx tokens, keyboard navigation, explicit currency labels.

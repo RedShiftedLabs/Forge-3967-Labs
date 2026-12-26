@@ -42,7 +42,10 @@ class BudgetVectorTest(unittest.TestCase):
 
                 elif case["outcome"] == "pass":
                     result = estimate(rows, years)
-                    self.assertEqual(result, case["expected"])
+                    self.assertEqual(
+                        json.dumps(result, sort_keys=True),
+                        json.dumps(case["expected"], sort_keys=True),
+                    )
                     self.assertEqual(
                         list(result["currencies"]),
                         list(case["expected"]["currencies"]),
