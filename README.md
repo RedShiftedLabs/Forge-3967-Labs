@@ -18,6 +18,14 @@ An open collaboration space for small, verifiable, local-first software componen
 | Quality & security | Edge cases, strict input validation, reproducible regression tests, dependency review. |
 | Docs & localization | Clear examples and documentation in French and English. |
 
+**Open work / Missions ouvertes** (choose a topic and coordinate in its issue):
+
+- [#1 Rust port](https://github.com/suvorovpravda/Forge-3967-Labs/issues/1), [#2 shared test vectors](https://github.com/suvorovpravda/Forge-3967-Labs/issues/2), [#6 JSON contract](https://github.com/suvorovpravda/Forge-3967-Labs/issues/6).
+- [#3 accessible mobile preview](https://github.com/suvorovpravda/Forge-3967-Labs/issues/3), [#4 validation review](https://github.com/suvorovpravda/Forge-3967-Labs/issues/4).
+- [#5 bilingual documentation](https://github.com/suvorovpravda/Forge-3967-Labs/issues/5), [#7 cross-platform reproduction](https://github.com/suvorovpravda/Forge-3967-Labs/issues/7).
+
+Contributors have expressed interest in #2 and #6; please coordinate before starting overlapping work. Proposed work is not yet a merged or independently verified contribution.
+
 **Start here:** [open issues](https://github.com/suvorovpravda/Forge-3967-Labs/issues) · [contribution guide](CONTRIBUTING.md) · [roadmap](ROADMAP.md) · [Ardoise & Associés](https://ardoise-associes.ch)
 
 No proprietary systems, user documents, production access, credentials or real customer data are required to contribute.
