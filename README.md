@@ -39,6 +39,8 @@ python3 -m unittest discover -s tests -v
 python3 budget_lab.py examples/synthetic.json --years 3
 ```
 
+See the [JSON contract / contrat JSON](schemas/README.md) for the input and output schemas, parsing rules and synthetic examples.
+
 The code above is a public educational prototype, not a promise of professional readiness. Contributions should preserve the contract, provide tests, document limits and avoid assuming network access.
 
 ## Comment participer / How to help
