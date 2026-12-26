@@ -6,8 +6,8 @@ use crate::model::{CostKind, Currency, MAX_AMOUNT, MAX_BYTES, MAX_ROWS, Row};
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct RawRow {
-    currency: Currency,
-    kind: CostKind,
+    currency: String,
+    kind: String,
     minor: Box<RawValue>,
 }
 
@@ -63,9 +63,21 @@ pub fn parse_rows(raw: &[u8]) -> Result<Vec<Row>, String> {
             let row: RawRow =
                 serde_json::from_str(raw_row.get()).map_err(|error| error.to_string())?;
 
+            let currency = match row.currency.as_str() {
+                "EUR" => Currency::Eur,
+                "CHF" => Currency::Chf,
+                _ => return Err("unsupported currency".to_owned()),
+            };
+
+            let kind = match row.kind.as_str() {
+                "one_time" => CostKind::OneTime,
+                "monthly" => CostKind::Monthly,
+                _ => return Err("unsupported cost kind".to_owned()),
+            };
+
             Ok(Row {
-                currency: row.currency,
-                kind: row.kind,
+                currency,
+                kind,
                 minor: parse_minor(&row.minor)?,
             })
         })

@@ -83,3 +83,19 @@ fn help_succeeds() {
     assert!(output.status.success());
     assert!(!output.stdout.is_empty());
 }
+
+#[test]
+fn rejects_repeated_years_prefix() {
+    assert_rejected(run(&[fixture(), "--years=--years=3"]));
+}
+
+#[test]
+fn accepts_years_equals_syntax() {
+    let output = run(&[fixture(), "--years=3"]);
+
+    assert!(output.status.success());
+
+    let result: serde_json::Value = serde_json::from_slice(&output.stdout).unwrap();
+
+    assert_eq!(result["years"], 3);
+}

@@ -28,7 +28,11 @@ fn run() -> Result<(), String> {
             }
 
             Some(value) if value.starts_with("--years=") => {
-                years = parse_years(value.trim_start_matches("--years="))?;
+                years = parse_years(
+                    value
+                        .strip_prefix("--years=")
+                        .ok_or("invalid years option")?,
+                )?;
             }
 
             Some(value) if value.starts_with('-') => {

@@ -139,3 +139,19 @@ fn deterministic_currency_order() {
 
     assert!(output.find("\"CHF\"").unwrap() < output.find("\"EUR\"").unwrap());
 }
+
+#[test]
+fn rejects_non_string_currency_and_kind() {
+    for input in [
+        r#"[{"currency":{"EUR":null},"kind":"monthly","minor":1}]"#,
+        r#"[{"currency":"EUR","kind":{"monthly":null},"minor":1}]"#,
+        r#"[{"currency":true,"kind":"monthly","minor":1}]"#,
+        r#"[{"currency":"EUR","kind":null,"minor":1}]"#,
+        r#"[{"currency":["EUR"],"kind":"monthly","minor":1}]"#,
+    ] {
+        assert!(
+            parse_rows(input.as_bytes()).is_err(),
+            "unexpected acceptance: {input}"
+        );
+    }
+}
