@@ -77,7 +77,7 @@ Local qualification has been performed on macOS with Apple Silicon using Rust 1.
 
 The one-year and three-year synthetic example outputs have been compared byte-for-byte with the Python reference.
 
-Independent Linux and Windows reproduction has not yet been performed. Full equivalence with Python's argument parser is not claimed.
+Independent Linux x86_64 qualification of PR #10 at head `9350f2a7` passed Rust 1.101.0, fmt, Clippy, the release build, 28 test functions including 24 shared vectors, and 28 independently generated raw CLI parity controls. The same tests and parity controls passed after merge. The build used verified official crate archives, an isolated workspace, and denied network socket creation. Windows reproduction and independent macOS repetition remain pending. Full equivalence with Python's argument parser is not claimed.
 
 WASM bindings and graphical interfaces are outside the scope of this native implementation.
 
