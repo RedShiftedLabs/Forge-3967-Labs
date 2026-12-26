@@ -43,6 +43,8 @@ Shared synthetic vectors for Python, Rust, and WASM live in `tests/fixtures/budg
 
 See the [JSON contract / contrat JSON](schemas/README.md) for the input and output schemas, parsing rules and synthetic examples.
 
+An independent native Rust implementation and CLI are in [`rust/README.md`](rust/README.md) (qualified locally on macOS; independent Linux/Windows reproduction and future WASM remain pending under [#7](https://github.com/suvorovpravda/Forge-3967-Labs/issues/7)).
+
 The code above is a public educational prototype, not a promise of professional readiness. Contributions should preserve the contract, provide tests, document limits and avoid assuming network access.
 
 ## Comment participer / How to help
