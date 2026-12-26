@@ -1,0 +1,339 @@
+[
+  {
+    "id": "empty_one_year",
+    "input": {
+      "rows": [],
+      "years": 1
+    },
+    "outcome": "pass",
+    "expected": {
+      "years": 1,
+      "currencies": {}
+    }
+  },
+  {
+    "id": "empty_three_years",
+    "input": {
+      "rows": [],
+      "years": 3
+    },
+    "outcome": "pass",
+    "expected": {
+      "years": 3,
+      "currencies": {}
+    }
+  },
+  {
+    "id": "eur_known_one_year",
+    "input": {
+      "rows": [
+        {"currency": "EUR", "kind": "one_time", "minor": 14000},
+        {"currency": "EUR", "kind": "monthly", "minor": 650}
+      ],
+      "years": 1
+    },
+    "outcome": "pass",
+    "expected": {
+      "years": 1,
+      "currencies": {
+        "EUR": {
+          "known_one_time_minor": 14000,
+          "known_monthly_minor": 650,
+          "unknown_one_time": 0,
+          "unknown_monthly": 0,
+          "known_total_minor": 21800,
+          "complete": true
+        }
+      }
+    }
+  },
+  {
+    "id": "chf_multi_row_three_years",
+    "input": {
+      "rows": [
+        {"currency": "CHF", "kind": "one_time", "minor": 1500},
+        {"currency": "CHF", "kind": "one_time", "minor": 2500},
+        {"currency": "CHF", "kind": "monthly", "minor": 250},
+        {"currency": "CHF", "kind": "monthly", "minor": 150}
+      ],
+      "years": 3
+    },
+    "outcome": "pass",
+    "expected": {
+      "years": 3,
+      "currencies": {
+        "CHF": {
+          "known_one_time_minor": 4000,
+          "known_monthly_minor": 400,
+          "unknown_one_time": 0,
+          "unknown_monthly": 0,
+          "known_total_minor": 18400,
+          "complete": true
+        }
+      }
+    }
+  },
+  {
+    "id": "zero_minor_is_complete",
+    "input": {
+      "rows": [
+        {"currency": "CHF", "kind": "one_time", "minor": 0},
+        {"currency": "CHF", "kind": "monthly", "minor": 0}
+      ],
+      "years": 1
+    },
+    "outcome": "pass",
+    "expected": {
+      "years": 1,
+      "currencies": {
+        "CHF": {
+          "known_one_time_minor": 0,
+          "known_monthly_minor": 0,
+          "unknown_one_time": 0,
+          "unknown_monthly": 0,
+          "known_total_minor": 0,
+          "complete": true
+        }
+      }
+    }
+  },
+  {
+    "id": "unknown_one_time_and_monthly",
+    "input": {
+      "rows": [
+        {"currency": "EUR", "kind": "one_time", "minor": 4500},
+        {"currency": "EUR", "kind": "one_time", "minor": null},
+        {"currency": "EUR", "kind": "monthly", "minor": null},
+        {"currency": "EUR", "kind": "monthly", "minor": 100}
+      ],
+      "years": 1
+    },
+    "outcome": "pass",
+    "expected": {
+      "years": 1,
+      "currencies": {
+        "EUR": {
+          "known_one_time_minor": 4500,
+          "known_monthly_minor": 100,
+          "unknown_one_time": 1,
+          "unknown_monthly": 1,
+          "known_total_minor": 5700,
+          "complete": false
+        }
+      }
+    }
+  },
+  {
+    "id": "mixed_eur_chf_sorted_buckets_three_years",
+    "input": {
+      "rows": [
+        {"currency": "EUR", "kind": "one_time", "minor": 8500},
+        {"currency": "CHF", "kind": "monthly", "minor": null},
+        {"currency": "EUR", "kind": "monthly", "minor": 450},
+        {"currency": "CHF", "kind": "one_time", "minor": 21000},
+        {"currency": "CHF", "kind": "monthly", "minor": 350}
+      ],
+      "years": 3
+    },
+    "outcome": "pass",
+    "expected": {
+      "years": 3,
+      "currencies": {
+        "CHF": {
+          "known_one_time_minor": 21000,
+          "known_monthly_minor": 350,
+          "unknown_one_time": 0,
+          "unknown_monthly": 1,
+          "known_total_minor": 33600,
+          "complete": false
+        },
+        "EUR": {
+          "known_one_time_minor": 8500,
+          "known_monthly_minor": 450,
+          "unknown_one_time": 0,
+          "unknown_monthly": 0,
+          "known_total_minor": 24700,
+          "complete": true
+        }
+      }
+    }
+  },
+  {
+    "id": "max_amount_bounded_three_years",
+    "input": {
+      "rows": [
+        {"currency": "EUR", "kind": "one_time", "minor": 1000000000},
+        {"currency": "EUR", "kind": "monthly", "minor": 1000000000},
+        {"currency": "EUR", "kind": "monthly", "minor": 1000000000}
+      ],
+      "years": 3
+    },
+    "outcome": "pass",
+    "expected": {
+      "years": 3,
+      "currencies": {
+        "EUR": {
+          "known_one_time_minor": 1000000000,
+          "known_monthly_minor": 2000000000,
+          "unknown_one_time": 0,
+          "unknown_monthly": 0,
+          "known_total_minor": 73000000000,
+          "complete": true
+        }
+      }
+    }
+  },
+  {
+    "id": "reject_invalid_years_two",
+    "input": {
+      "rows": [],
+      "years": 2
+    },
+    "outcome": "reject",
+    "expected": null
+  },
+  {
+    "id": "reject_years_bool",
+    "input": {
+      "rows": [],
+      "years": true
+    },
+    "outcome": "reject",
+    "expected": null
+  },
+  {
+    "id": "reject_years_float",
+    "input": {
+      "rows": [],
+      "years": 1.0
+    },
+    "outcome": "reject",
+    "expected": null
+  },
+  {
+    "id": "reject_years_string",
+    "input": {
+      "rows": [],
+      "years": "3"
+    },
+    "outcome": "reject",
+    "expected": null
+  },
+  {
+    "id": "reject_rows_not_list",
+    "input": {
+      "rows": {},
+      "years": 1
+    },
+    "outcome": "reject",
+    "expected": null
+  },
+  {
+    "id": "reject_row_not_object",
+    "input": {
+      "rows": [12],
+      "years": 1
+    },
+    "outcome": "reject",
+    "expected": null
+  },
+  {
+    "id": "reject_row_missing_minor",
+    "input": {
+      "rows": [
+        {"currency": "EUR", "kind": "one_time"}
+      ],
+      "years": 1
+    },
+    "outcome": "reject",
+    "expected": null
+  },
+  {
+    "id": "reject_row_extra_field",
+    "input": {
+      "rows": [
+        {"currency": "CHF", "kind": "monthly", "minor": 500, "note": "extra"}
+      ],
+      "years": 1
+    },
+    "outcome": "reject",
+    "expected": null
+  },
+  {
+    "id": "reject_unsupported_currency",
+    "input": {
+      "rows": [
+        {"currency": "USD", "kind": "one_time", "minor": 500}
+      ],
+      "years": 1
+    },
+    "outcome": "reject",
+    "expected": null
+  },
+  {
+    "id": "reject_unsupported_kind",
+    "input": {
+      "rows": [
+        {"currency": "EUR", "kind": "weekly", "minor": 500}
+      ],
+      "years": 1
+    },
+    "outcome": "reject",
+    "expected": null
+  },
+  {
+    "id": "reject_negative_minor",
+    "input": {
+      "rows": [
+        {"currency": "EUR", "kind": "one_time", "minor": -1}
+      ],
+      "years": 1
+    },
+    "outcome": "reject",
+    "expected": null
+  },
+  {
+    "id": "reject_over_max_minor",
+    "input": {
+      "rows": [
+        {"currency": "EUR", "kind": "monthly", "minor": 1000000001}
+      ],
+      "years": 3
+    },
+    "outcome": "reject",
+    "expected": null
+  },
+  {
+    "id": "reject_float_minor",
+    "input": {
+      "rows": [
+        {"currency": "CHF", "kind": "one_time", "minor": 10.5}
+      ],
+      "years": 1
+    },
+    "outcome": "reject",
+    "expected": null
+  },
+  {
+    "id": "reject_bool_minor",
+    "input": {
+      "rows": [
+        {"currency": "EUR", "kind": "one_time", "minor": true}
+      ],
+      "years": 1
+    },
+    "outcome": "reject",
+    "expected": null
+  },
+  {
+    "id": "reject_string_minor",
+    "input": {
+      "rows": [
+        {"currency": "EUR", "kind": "one_time", "minor": "100"}
+      ],
+      "years": 1
+    },
+    "outcome": "reject",
+    "expected": null
+  }
+]
