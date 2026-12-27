@@ -22,6 +22,7 @@ An open collaboration space for small, verifiable, local-first software componen
 
 - [#3 accessible mobile preview](https://github.com/suvorovpravda/Forge-3967-Labs/issues/3), [#5 bilingual documentation](https://github.com/suvorovpravda/Forge-3967-Labs/issues/5).
 - [#7 cross-platform reproduction](https://github.com/suvorovpravda/Forge-3967-Labs/issues/7), [#11 offline WASM and independent parity](https://github.com/suvorovpravda/Forge-3967-Labs/issues/11).
+- [#14 reproducible offline performance](https://github.com/suvorovpravda/Forge-3967-Labs/issues/14), [#15 synthetic document evidence validator](https://github.com/suvorovpravda/Forge-3967-Labs/issues/15).
 
 Completed: #1 native Rust, #2 shared vectors, #4 validation and edge cases, #6 JSON contract. Please coordinate in the open issue before starting overlapping work. / Missions terminées : moteur Rust natif, vecteurs, cas limites et contrat JSON ; voir les tickets ouverts.
 
