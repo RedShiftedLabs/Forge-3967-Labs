@@ -47,6 +47,12 @@ An independent native Rust implementation and CLI are in [`rust/README.md`](rust
 
 The code above is a public educational prototype, not a promise of professional readiness. Contributions should preserve the contract, provide tests, document limits and avoid assuming network access.
 
+### Offline CLI timing / Mesure CLI hors ligne
+
+The [bounded Python CLI timing harness](bench/README.md) runs three fixed synthetic workloads with an independent correctness check on every process. It summarizes actual wall-clock timings of successful samples and reports failures separately, rather than promising a speed target. No library, Rust or RSS measurements are included in this first tranche.
+
+Le [banc de mesure CLI Python borné](bench/README.md) exécute trois charges fictives fixes, avec un contrôle indépendant du résultat de chaque processus. Il résume les durées observées des échantillons réussis et rapporte séparément les échecs, sans objectif de vitesse garanti. Cette première tranche ne mesure ni les appels de bibliothèque, ni Rust, ni la mémoire RSS.
+
 ### Raw CLI conformance / Conformité CLI sur octets bruts
 
 ```sh
