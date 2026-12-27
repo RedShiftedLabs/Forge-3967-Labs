@@ -13,18 +13,17 @@ An open collaboration space for small, verifiable, local-first software componen
 
 | Area / Domaine | Help wanted / Nous recherchons |
 |---|---|
-| Rust & WebAssembly | An independent Rust implementation of the small example below, checked against shared synthetic vectors. |
+| Rust & WebAssembly | The native Rust port is complete; help qualify the offline WASM binding and cross-platform reproduction. |
 | Elyx & UI | Accessible design-system components, a mobile-friendly budget preview and keyboard navigation. |
 | Quality & security | Edge cases, strict input validation, reproducible regression tests, dependency review. |
 | Docs & localization | Clear examples and documentation in French and English. |
 
 **Open work / Missions ouvertes** (choose a topic and coordinate in its issue):
 
-- [#1 Rust port](https://github.com/suvorovpravda/Forge-3967-Labs/issues/1), [#2 shared test vectors](https://github.com/suvorovpravda/Forge-3967-Labs/issues/2), [#6 JSON contract](https://github.com/suvorovpravda/Forge-3967-Labs/issues/6).
-- [#3 accessible mobile preview](https://github.com/suvorovpravda/Forge-3967-Labs/issues/3), [#4 validation review](https://github.com/suvorovpravda/Forge-3967-Labs/issues/4).
-- [#5 bilingual documentation](https://github.com/suvorovpravda/Forge-3967-Labs/issues/5), [#7 cross-platform reproduction](https://github.com/suvorovpravda/Forge-3967-Labs/issues/7).
+- [#3 accessible mobile preview](https://github.com/suvorovpravda/Forge-3967-Labs/issues/3), [#5 bilingual documentation](https://github.com/suvorovpravda/Forge-3967-Labs/issues/5).
+- [#7 cross-platform reproduction](https://github.com/suvorovpravda/Forge-3967-Labs/issues/7), [#11 offline WASM and independent parity](https://github.com/suvorovpravda/Forge-3967-Labs/issues/11).
 
-Contributors have expressed interest in #2 and #6; please coordinate before starting overlapping work. Proposed work is not yet a merged or independently verified contribution.
+Completed: #1 native Rust, #2 shared vectors, #4 validation and edge cases, #6 JSON contract. Please coordinate in the open issue before starting overlapping work. / Missions terminées : moteur Rust natif, vecteurs, cas limites et contrat JSON ; voir les tickets ouverts.
 
 **Start here:** [open issues](https://github.com/suvorovpravda/Forge-3967-Labs/issues) · [contribution guide](CONTRIBUTING.md) · [roadmap](ROADMAP.md) · [Ardoise & Associés](https://ardoise-associes.ch)
 
@@ -71,6 +70,8 @@ python3 tests/test_cli_conformance.py --corpus-version 2 --rust-cli rust/target/
 Export is a neutral JSON fixture contract, not a test report: the ordered case IDs, exact bytes as base64, raw SHA-256, duration, expected classification and expected success value can be consumed by another adapter. A version 2 execution report identifies the actual adapter and includes each raw SHA-256, expected/observed result, counts and failures. Version 2 reports and exports include the expected seeded digest. The native adapter accepts an explicit trusted, prebuilt binary (use `budget-lab.exe` on Windows); the runner neither builds nor downloads it. A missing executable is a harness error, and no skipped case counts as passed. Test the native binary explicitly before claiming native parity; neither exporting the corpus nor testing Python establishes Rust or WASM parity. The WASM adapter belongs to issue #11.
 
 L'export JSON est un contrat neutre de cas, pas un rapport d'exécution : les identifiants ordonnés, octets exacts en base64, empreintes SHA-256, durée, classification et valeur de succès attendues peuvent être consommés par un autre adaptateur. Le rapport d'exécution de version 2 identifie l'adaptateur exécuté et inclut les empreintes, résultats attendus/observés, compteurs et échecs. Les rapports et exports de version 2 incluent l'empreinte attendue de la banque. L'adaptateur natif reçoit un exécutable explicite, fiable et déjà compilé (`budget-lab.exe` sous Windows) ; le contrôle ne le compile ni ne le télécharge. Un exécutable absent produit une erreur du contrôle, et aucun cas omis n'est compté comme réussi. Exécuter le binaire natif avant d'affirmer la parité ; l'export et les tests Python ne démontrent ni parité Rust ni WASM. L'adaptateur WASM relève de l'issue #11.
+
+Independent Linux qualification on merged [PR #13](https://github.com/suvorovpravda/Forge-3967-Labs/pull/13): 21 Python tests, 28 native Rust tests, 188/188 corpus cases on both actual engines (169 accepted, 19 rejected), plus an independent raw-byte oracle/direct native run. V1 report unchanged, exports identical on Python 3.12.16 and 3.13.5. WASM and Windows reproduction remain pending. / Qualification Linux indépendante : mêmes résultats après fusion, sans prétendre à une parité WASM ou Windows.
 
 ## Comment participer / How to help
 
