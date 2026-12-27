@@ -8,7 +8,9 @@
 - [ ] Optional standalone accessible mobile interface: Elyx tokens, keyboard navigation, explicit currency labels.
 - [x] Version 1 raw Python CLI conformance bank: 26 synthetic byte cases, deterministic JSON reporting, independently checked with 11 mutations ([PR #12](https://github.com/suvorovpravda/Forge-3967-Labs/pull/12)).
 - [x] Seeded independent oracle and reusable CLI adapter/report contract ([PR #13](https://github.com/suvorovpravda/Forge-3967-Labs/pull/13), [#4](https://github.com/suvorovpravda/Forge-3967-Labs/issues/4) closed): 188 cases qualified independently on Python and real pinned native Rust/Linux; WASM and Windows remain separate qualification gates.
-- [ ] French/English docs, reproducible setup and accessibility notes.
+- [ ] French/English docs, reproducible setup and accessibility notes ([#5](https://github.com/suvorovpravda/Forge-3967-Labs/issues/5)).
+- [ ] Offline reproducible performance and resource-limit measurements ([#14](https://github.com/suvorovpravda/Forge-3967-Labs/issues/14)); no performance target promised.
+- [ ] Independent toy lab for local synthetic document evidence and abstention ([#15](https://github.com/suvorovpravda/Forge-3967-Labs/issues/15)); no real OCR or LLM performance claims.
 - [ ] Independent Windows and macOS reproduction; Linux verified ([#7](https://github.com/suvorovpravda/Forge-3967-Labs/issues/7)).
 
 No deadlines or production promises are implied. All data in this public lab are synthetic.
