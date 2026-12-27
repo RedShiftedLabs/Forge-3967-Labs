@@ -7,7 +7,7 @@
 - [ ] WASM binding parity with the public reference; no network and deterministic outputs ([#11](https://github.com/suvorovpravda/Forge-3967-Labs/issues/11)).
 - [ ] Optional standalone accessible mobile interface: Elyx tokens, keyboard navigation, explicit currency labels.
 - [x] Version 1 raw Python CLI conformance bank: 26 synthetic byte cases, deterministic JSON reporting, independently checked with 11 mutations ([PR #12](https://github.com/suvorovpravda/Forge-3967-Labs/pull/12)).
-- [ ] Seeded independent oracle and reusable CLI adapter/report contract for #4; Rust/WASM parity on shared corpus only after actual execution.
+- [x] Seeded independent oracle and reusable CLI adapter/report contract ([PR #13](https://github.com/suvorovpravda/Forge-3967-Labs/pull/13), [#4](https://github.com/suvorovpravda/Forge-3967-Labs/issues/4) closed): 188 cases qualified independently on Python and real pinned native Rust/Linux; WASM and Windows remain separate qualification gates.
 - [ ] French/English docs, reproducible setup and accessibility notes.
 - [ ] Independent Windows and macOS reproduction; Linux verified ([#7](https://github.com/suvorovpravda/Forge-3967-Labs/issues/7)).
 
