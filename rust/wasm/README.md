@@ -50,11 +50,48 @@ WASM SHA-256 `2b2a210752f19ff83cb02101833f0da97a9e500dfc4750fe75db35cefe2f16ce`.
 | Decoded vectors, Python / Rust / Node WASM | 24 each, 8 accepted and 16 rejected |
 | Raw v2, Python CLI / Rust CLI / Node WASM | 188 each, 169 accepted and 19 rejected |
 
-The Node runner verifies the inventory size, unique IDs, raw lengths and
-SHA-256 digests before comparing classifications and full values. It prints
-each ID and exits on the first mismatch. Changing the expected year of the
-raw empty case in a temporary export produced exit 1. No browser, Linux VM,
-Windows, hosted CI or independent qualification was run for this slice.
+The Node runner validates the complete ordered inventory of 188 cases,
+seed 3967, individual raw byte lengths and SHA-256 hashes, and the
+canonical ordered digest of all 160 seeded cases before replay.
+
+The pinned seeded digest is:
+
+`c07d934c361274c19618c76cc4e5fb1668f110ce6c17de19988e7e12a6803b1d`
+
+Raw inputs are passed to WASM without JSON decoding or re-encoding.
+The runner compares classifications and complete output values,
+prints each case ID and exits on the first mismatch.
+
+The seeded digest pins seeded input bytes, not all fixed-case bytes
+or expected outputs. The existing Python exporter remains the
+reference fixture contract.
+
+## Review regression checks
+
+Run from the repository root:
+
+```sh
+python3 tests/test_cli_conformance.py --corpus-version 2 --export-corpus | node rust/wasm/corpus.test.mjs
+sh rust/wasm/build.test.sh
+```
+
+All eight corpus validation checks passed locally, including a
+self-consistent substitution of original seeded bytes with reversed
+bytes and matching individual length and hash metadata.
+
+The build script disables Rustup automatic installation and checks
+the exact host-specific pinned toolchain before invoking it.
+
+Both missing-toolchain and missing-target checks passed on macOS
+arm64. The isolated Rustup directory remained empty after rejection.
+Network traffic was not independently monitored. The missing-target
+check is skipped when the prebuilt target is already installed.
+
+The opt-in BUILD_STD fallback remains unchanged in purpose and
+produced the same WASM artifact SHA-256 after these review fixes.
+
+Evidence is retained in the evidence directory. Real-browser,
+Linux, Windows and independent runtime qualification remain pending.
 
 ## Interface
 

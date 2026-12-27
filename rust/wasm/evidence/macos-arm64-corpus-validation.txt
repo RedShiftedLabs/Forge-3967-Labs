@@ -1,0 +1,9 @@
+PASS canonical corpus
+PASS incorrect seed
+PASS incorrect declared digest
+PASS reordered inventory
+PASS duplicate case ID
+PASS incorrect duration
+PASS incorrect individual hash
+PASS self-consistent seeded byte substitution
+8 corpus validation tests passed

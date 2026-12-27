@@ -1,11 +1,29 @@
 #!/bin/sh
 # Run from rust/ with cached dependencies.
 set -eu
+export RUSTUP_AUTO_INSTALL=0
 toolchain=1.101.0
 target=wasm32-unknown-unknown
 set -- --release --locked --offline --target "$target" --example budget_wasm
 
-if rustup "+$toolchain" target list --installed | grep -qx "$target"; then
+# Resolve the configured host without provisioning a toolchain.
+host="$(rustup show home >/dev/null && rustup show | sed -n 's/^Default host: //p')"
+test -n "$host" || {
+    echo "Unable to determine Rustup default host" >&2
+    exit 1
+}
+
+toolchain="$toolchain-$host"
+
+if ! rustup toolchain list | awk '{print $1}' | grep -Fxq "$toolchain"; then
+    echo "Missing pinned Rust toolchain: $toolchain" >&2
+    echo "Provision it explicitly before running this offline build." >&2
+    exit 1
+fi
+
+installed_targets="$(rustup "+$toolchain" target list --installed)"
+
+if printf '%s\n' "$installed_targets" | grep -qx "$target"; then
     exec cargo "+$toolchain" build "$@"
 fi
 

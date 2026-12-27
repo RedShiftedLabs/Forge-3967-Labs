@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
+import { validateCorpus } from "./corpus.mjs";
 import { readFileSync } from "node:fs";
 import { bind } from "./bridge.mjs";
 
@@ -20,10 +20,7 @@ const vectors = JSON.parse(
   },
 );
 const corpus = JSON.parse(readFileSync(0, "utf8"));
-assert.equal(corpus.format, "budget-raw-corpus");
-assert.equal(corpus.version, 2);
-assert.equal(corpus.harness_error, null);
-assert.equal(corpus.total, 188);
+const rawCases = await validateCorpus(corpus);
 
 function replay(label, cases, count, decode) {
   assert.equal(cases.length, count);
@@ -43,9 +40,6 @@ function replay(label, cases, count, decode) {
 replay("decoded", vectors, 24, c => [
   Buffer.from(JSON.stringify(c.input.rows)), c.input.years, c.outcome, c.expected,
 ]);
-replay("raw-v2", corpus.cases, 188, c => {
-  const raw = Buffer.from(c.raw_base64, "base64");
-  assert.equal(raw.length, c.bytes, c.id);
-  assert.equal(createHash("sha256").update(raw).digest("hex"), c.raw_sha256, c.id);
-  return [raw, c.years, c.expected, c.expected_output];
-});
+replay("raw-v2", rawCases, 188, c => [
+  c.raw, c.years, c.expected, c.expected_output,
+]);
