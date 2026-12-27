@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "documents": [
+    {"id":"inv-a1","record":"inv-a","kind":"invoice","lines":["Invented invoice A","date: 2027-03-04","currency: EUR","total_minor: 1200"]},
+    {"id":"inv-a2","record":"inv-a","kind":"invoice","lines":["Invented confirming slip A","currency: EUR","total_minor: 1200"]},
+    {"id":"inv-b1","record":"inv-b","kind":"invoice","lines":["date: 2027-03-05","currency: CHF","total_minor: 500"]},
+    {"id":"inv-b2","record":"inv-b","kind":"invoice","lines":["Invented contradictory slip B","total_minor: 600","currency: EUR"]},
+    {"id":"inv-c1","record":"inv-c","kind":"invoice","lines":["date: 03/04/2027","currency: $","No total recorded"]},
+    {"id":"inv-d1","record":"inv-d","kind":"invoice","lines":["date: 2027-01-01","currency: USD","total_minor: 0"]},
+    {"id":"ord-a1","record":"ord-a","kind":"order","lines":["date: 2027-01-02","item: DEMO-BLUE","quantity: 3"]},
+    {"id":"ord-a2","record":"ord-a","kind":"order","lines":["Invented revision","quantity: 4","item: DEMO-BLUE"]},
+    {"id":"ord-b1","record":"ord-b","kind":"order","lines":["item: DEMO-RED","quantity: -1"]},
+    {"id":"stock-a1","record":"stock-a","kind":"inventory","lines":["date: 2028-02-29","item: DEMO-GREEN","quantity: 0"]},
+    {"id":"stock-a2","record":"stock-a","kind":"inventory","lines":["Invented count B","quantity: 0"]},
+    {"id":"stock-b1","record":"stock-b","kind":"inventory","lines":["date: 2027-02-29","item: DEMO?","Count not recorded"]}
+  ]
+}

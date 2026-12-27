@@ -74,6 +74,10 @@ L'export JSON est un contrat neutre de cas, pas un rapport d'exécution : les id
 
 Independent Linux qualification on merged [PR #13](https://github.com/suvorovpravda/Forge-3967-Labs/pull/13): 21 Python tests, 28 native Rust tests, 188/188 corpus cases on both actual engines (169 accepted, 19 rejected), plus an independent raw-byte oracle/direct native run. V1 report unchanged, exports identical on Python 3.12.16 and 3.13.5. WASM and Windows reproduction remain pending. / Qualification Linux indépendante : mêmes résultats après fusion, sans prétendre à une parité WASM ou Windows.
 
+## Synthetic document evidence / Preuves documentaires fictives
+
+A separate first-slice [document-evidence toy lab](labs/document-evidence/README.md) uses 12 invented documents, a bounded JSON contract and deterministic extraction/verification. It requires complete line evidence and mandatory human review, with no OCR, LLM, real records or external calls. The budget lab is unchanged. / Un laboratoire indépendant sur des documents fictifs, sans OCR, modèle ni données réelles ; revue humaine obligatoire.
+
 ## Comment participer / How to help
 
 1. Choose an issue marked `good first issue` or `help wanted`, or propose an independent improvement.

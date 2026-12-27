@@ -1,0 +1,363 @@
+{
+  "version": 1,
+  "human_review_required": true,
+  "records": [
+    {
+      "record": "inv-a",
+      "kind": "invoice",
+      "fields": {
+        "date": {
+          "state": "found",
+          "value": "2027-03-04",
+          "evidence": [
+            {
+              "document_id": "inv-a1",
+              "line_start": 2,
+              "line_end": 2,
+              "text": "date: 2027-03-04"
+            }
+          ]
+        },
+        "currency": {
+          "state": "found",
+          "value": "EUR",
+          "evidence": [
+            {
+              "document_id": "inv-a1",
+              "line_start": 3,
+              "line_end": 3,
+              "text": "currency: EUR"
+            },
+            {
+              "document_id": "inv-a2",
+              "line_start": 2,
+              "line_end": 2,
+              "text": "currency: EUR"
+            }
+          ]
+        },
+        "total_minor": {
+          "state": "found",
+          "value": 1200,
+          "evidence": [
+            {
+              "document_id": "inv-a1",
+              "line_start": 4,
+              "line_end": 4,
+              "text": "total_minor: 1200"
+            },
+            {
+              "document_id": "inv-a2",
+              "line_start": 3,
+              "line_end": 3,
+              "text": "total_minor: 1200"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "record": "inv-b",
+      "kind": "invoice",
+      "fields": {
+        "date": {
+          "state": "found",
+          "value": "2027-03-05",
+          "evidence": [
+            {
+              "document_id": "inv-b1",
+              "line_start": 1,
+              "line_end": 1,
+              "text": "date: 2027-03-05"
+            }
+          ]
+        },
+        "currency": {
+          "state": "conflict",
+          "value": null,
+          "evidence": [
+            {
+              "document_id": "inv-b1",
+              "line_start": 2,
+              "line_end": 2,
+              "text": "currency: CHF"
+            },
+            {
+              "document_id": "inv-b2",
+              "line_start": 3,
+              "line_end": 3,
+              "text": "currency: EUR"
+            }
+          ]
+        },
+        "total_minor": {
+          "state": "conflict",
+          "value": null,
+          "evidence": [
+            {
+              "document_id": "inv-b1",
+              "line_start": 3,
+              "line_end": 3,
+              "text": "total_minor: 500"
+            },
+            {
+              "document_id": "inv-b2",
+              "line_start": 2,
+              "line_end": 2,
+              "text": "total_minor: 600"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "record": "inv-c",
+      "kind": "invoice",
+      "fields": {
+        "date": {
+          "state": "review",
+          "value": null,
+          "evidence": [
+            {
+              "document_id": "inv-c1",
+              "line_start": 1,
+              "line_end": 1,
+              "text": "date: 03/04/2027"
+            }
+          ]
+        },
+        "currency": {
+          "state": "review",
+          "value": null,
+          "evidence": [
+            {
+              "document_id": "inv-c1",
+              "line_start": 2,
+              "line_end": 2,
+              "text": "currency: $"
+            }
+          ]
+        },
+        "total_minor": {
+          "state": "missing",
+          "value": null,
+          "evidence": []
+        }
+      }
+    },
+    {
+      "record": "inv-d",
+      "kind": "invoice",
+      "fields": {
+        "date": {
+          "state": "found",
+          "value": "2027-01-01",
+          "evidence": [
+            {
+              "document_id": "inv-d1",
+              "line_start": 1,
+              "line_end": 1,
+              "text": "date: 2027-01-01"
+            }
+          ]
+        },
+        "currency": {
+          "state": "found",
+          "value": "USD",
+          "evidence": [
+            {
+              "document_id": "inv-d1",
+              "line_start": 2,
+              "line_end": 2,
+              "text": "currency: USD"
+            }
+          ]
+        },
+        "total_minor": {
+          "state": "found",
+          "value": 0,
+          "evidence": [
+            {
+              "document_id": "inv-d1",
+              "line_start": 3,
+              "line_end": 3,
+              "text": "total_minor: 0"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "record": "ord-a",
+      "kind": "order",
+      "fields": {
+        "date": {
+          "state": "found",
+          "value": "2027-01-02",
+          "evidence": [
+            {
+              "document_id": "ord-a1",
+              "line_start": 1,
+              "line_end": 1,
+              "text": "date: 2027-01-02"
+            }
+          ]
+        },
+        "item": {
+          "state": "found",
+          "value": "DEMO-BLUE",
+          "evidence": [
+            {
+              "document_id": "ord-a1",
+              "line_start": 2,
+              "line_end": 2,
+              "text": "item: DEMO-BLUE"
+            },
+            {
+              "document_id": "ord-a2",
+              "line_start": 3,
+              "line_end": 3,
+              "text": "item: DEMO-BLUE"
+            }
+          ]
+        },
+        "quantity": {
+          "state": "conflict",
+          "value": null,
+          "evidence": [
+            {
+              "document_id": "ord-a1",
+              "line_start": 3,
+              "line_end": 3,
+              "text": "quantity: 3"
+            },
+            {
+              "document_id": "ord-a2",
+              "line_start": 2,
+              "line_end": 2,
+              "text": "quantity: 4"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "record": "ord-b",
+      "kind": "order",
+      "fields": {
+        "date": {
+          "state": "missing",
+          "value": null,
+          "evidence": []
+        },
+        "item": {
+          "state": "found",
+          "value": "DEMO-RED",
+          "evidence": [
+            {
+              "document_id": "ord-b1",
+              "line_start": 1,
+              "line_end": 1,
+              "text": "item: DEMO-RED"
+            }
+          ]
+        },
+        "quantity": {
+          "state": "review",
+          "value": null,
+          "evidence": [
+            {
+              "document_id": "ord-b1",
+              "line_start": 2,
+              "line_end": 2,
+              "text": "quantity: -1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "record": "stock-a",
+      "kind": "inventory",
+      "fields": {
+        "date": {
+          "state": "found",
+          "value": "2028-02-29",
+          "evidence": [
+            {
+              "document_id": "stock-a1",
+              "line_start": 1,
+              "line_end": 1,
+              "text": "date: 2028-02-29"
+            }
+          ]
+        },
+        "item": {
+          "state": "found",
+          "value": "DEMO-GREEN",
+          "evidence": [
+            {
+              "document_id": "stock-a1",
+              "line_start": 2,
+              "line_end": 2,
+              "text": "item: DEMO-GREEN"
+            }
+          ]
+        },
+        "quantity": {
+          "state": "found",
+          "value": 0,
+          "evidence": [
+            {
+              "document_id": "stock-a1",
+              "line_start": 3,
+              "line_end": 3,
+              "text": "quantity: 0"
+            },
+            {
+              "document_id": "stock-a2",
+              "line_start": 2,
+              "line_end": 2,
+              "text": "quantity: 0"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "record": "stock-b",
+      "kind": "inventory",
+      "fields": {
+        "date": {
+          "state": "review",
+          "value": null,
+          "evidence": [
+            {
+              "document_id": "stock-b1",
+              "line_start": 1,
+              "line_end": 1,
+              "text": "date: 2027-02-29"
+            }
+          ]
+        },
+        "item": {
+          "state": "review",
+          "value": null,
+          "evidence": [
+            {
+              "document_id": "stock-b1",
+              "line_start": 2,
+              "line_end": 2,
+              "text": "item: DEMO?"
+            }
+          ]
+        },
+        "quantity": {
+          "state": "missing",
+          "value": null,
+          "evidence": []
+        }
+      }
+    }
+  ]
+}
