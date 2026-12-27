@@ -13,4 +13,6 @@
 - [ ] Independent toy lab for local synthetic document evidence and abstention ([#15](https://github.com/suvorovpravda/Forge-3967-Labs/issues/15)); no real OCR or LLM performance claims.
 - [ ] Independent Windows and macOS reproduction; Linux verified ([#7](https://github.com/suvorovpravda/Forge-3967-Labs/issues/7)).
 
+Initial [Python CLI timing harness](bench/README.md) for #14 covers three fixed workloads; library, Rust, RSS and independent review remain separate.
+
 No deadlines or production promises are implied. All data in this public lab are synthetic.
