@@ -6,4 +6,8 @@ PASS duplicate case ID
 PASS incorrect duration
 PASS incorrect individual hash
 PASS self-consistent seeded byte substitution
-8 corpus validation tests passed
+PASS fixed byte substitution
+PASS modified classification
+PASS modified output
+PASS missing output
+12 corpus validation tests passed
