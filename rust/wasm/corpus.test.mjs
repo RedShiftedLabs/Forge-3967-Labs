@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { validateCorpus } from "./corpus.mjs";
@@ -55,4 +56,27 @@ await rejects("self-consistent seeded byte substitution", c => {
   target.bytes = replacement.bytes;
 }, /Seeded byte digest mismatch/);
 
-console.log("8 corpus validation tests passed");
+await rejects("fixed byte substitution", c => {
+  const target = c.cases.find(x => x.id === "empty");
+  const raw = Buffer.from(" [] ");
+  const hash = createHash("sha256").update(raw).digest("hex");
+  assert.notEqual(target.raw_sha256, hash);
+  target.raw_base64 = raw.toString("base64");
+  target.raw_sha256 = hash;
+  target.bytes = raw.length;
+}, /Full byte digest mismatch/);
+
+await rejects("modified classification", c => {
+  c.cases[0].expected = "reject";
+  c.cases[0].expected_output = null;
+}, /Expected oracle digest mismatch/);
+
+await rejects("modified output", c => {
+  c.cases[0].expected_output.unexpected = true;
+}, /Expected oracle digest mismatch/);
+
+await rejects("missing output", c => {
+  delete c.cases[0].expected_output;
+}, /Missing expected output/);
+
+console.log("12 corpus validation tests passed");

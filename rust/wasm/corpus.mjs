@@ -2,6 +2,27 @@ const EXPECTED_SEED = 3967;
 const EXPECTED_DIGEST =
   "c07d934c361274c19618c76cc4e5fb1668f110ce6c17de19988e7e12a6803b1d";
 
+const EXPECTED_FULL_DIGEST =
+  "8f84a004248d5b6fa3161de5745168c9609c3fbcb93bf826aa0bb97369c3c676";
+const EXPECTED_ORACLE_DIGEST =
+  "f6af3bbed1a322dd949348c02d186720dd217c9baf56c3757442bb9f64d784c0";
+
+// Ignore object key order while preserving the order of cases and arrays.
+export function canonicalJSON(value) {
+  return JSON.stringify(value, (_, item) => {
+    if (item === null || typeof item !== "object" || Array.isArray(item)) {
+      return item;
+    }
+    return Object.fromEntries(Object.keys(item).sort().map(k => [k, item[k]]));
+  });
+}
+
+function oracle(cases) {
+  return canonicalJSON(cases.map(({ id, years, expected, expected_output }) => ({
+    id, years, expected, expected_output,
+  })));
+}
+
 const FIXED_IDS = [
   "empty", "exact-byte-limit", "over-byte-limit", "duplicate-key",
   "invalid-utf8", "utf8-bom", "malformed-json", "decimal-integer",
@@ -55,6 +76,7 @@ export async function validateCorpus(corpus) {
     "Invalid inventory size");
 
   const seededLines = [];
+  const fullLines = [];
   const validated = [];
 
   for (let i = 0; i < EXPECTED_IDS.length; i++) {
@@ -77,21 +99,31 @@ export async function validateCorpus(corpus) {
     const hash = await sha256(raw);
     require(hash === c.raw_sha256, `Raw hash mismatch: ${c.id}`);
 
-    if (c.id.startsWith("seed-")) {
-      seededLines.push(`${c.id}:${hash}\n`);
-    }
+    const line = `${c.id}:${hash}\n`;
+    fullLines.push(line);
+    if (c.id.startsWith("seed-")) seededLines.push(line);
+
+    require(c.expected === "pass" || c.expected === "reject",
+      `Invalid classification: ${c.id}`);
+    require(Object.hasOwn(c, "expected_output"),
+      `Missing expected output: ${c.id}`);
+    const output = c.expected_output;
+    const isObject = output !== null && typeof output === "object" && !Array.isArray(output);
+    require(c.expected === "reject" ? output === null : isObject,
+      `Invalid expected output: ${c.id}`);
 
     validated.push({ ...c, raw });
   }
 
   require(seededLines.length === 160, "Invalid seeded inventory");
 
-  const observed = await sha256(
-    new TextEncoder().encode(seededLines.join(""))
-  );
-
-  require(observed === EXPECTED_DIGEST,
+  const encoder = new TextEncoder();
+  require(await sha256(encoder.encode(seededLines.join(""))) === EXPECTED_DIGEST,
     "Seeded byte digest mismatch");
+  require(await sha256(encoder.encode(fullLines.join(""))) === EXPECTED_FULL_DIGEST,
+    "Full byte digest mismatch");
+  require(await sha256(encoder.encode(oracle(validated))) === EXPECTED_ORACLE_DIGEST,
+    "Expected oracle digest mismatch");
 
   return validated;
 }

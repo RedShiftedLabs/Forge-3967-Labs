@@ -1,5 +1,6 @@
 #!/bin/sh
 set -eu
+export RUSTUP_AUTO_INSTALL=0
 
 cd "$(dirname "$0")/.."
 
@@ -22,8 +23,15 @@ echo "PASS missing toolchain rejected without provisioning"
 
 host="$(rustup show | sed -n 's/^Default host: //p')"
 
-targets="$(rustup target list \
-    --installed --toolchain "1.101.0-$host")"
+test -n "$host" || exit 1
+toolchain="1.101.0-$host"
+
+if ! rustup toolchain list | awk '{print $1}' | grep -Fxq "$toolchain"; then
+    echo "SKIP missing pinned toolchain: $toolchain"
+    exit 0
+fi
+
+targets="$(rustup "+$toolchain" target list --installed)"
 
 if printf '%s\n' "$targets" | grep -qx wasm32-unknown-unknown; then
     echo "SKIP missing-target test: target already installed"
